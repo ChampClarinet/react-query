@@ -43,7 +43,8 @@ export const useQuery = <T = any, E = any>(options: UseQuery<T, E>) => {
       onFetched && onFetched(response);
       return response;
     } catch (e) {
-      _onError(e as E);
+      await _onError(e as E);
+      throw e;
     }
   }, [_onError, fetchFn, onFetched]);
 
