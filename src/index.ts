@@ -100,6 +100,7 @@ export const useFetchList = <T = any, E = unknown>(params: UseFetchList<T>) => {
     refetchInterval,
     queryKey,
     fetchFn,
+    onFetched,
     filterFn,
   } = params;
 
@@ -119,6 +120,7 @@ export const useFetchList = <T = any, E = unknown>(params: UseFetchList<T>) => {
     queryKey,
     autoFetch,
     refetchInterval,
+    onFetched,
   });
 
   const data = useMemo(
